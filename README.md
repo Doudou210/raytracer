@@ -72,6 +72,20 @@ cmake --build build/demo --config Debug
 For single-configuration generators the executable is `build/demo/raytracer`
 (with `.exe` on Windows); Visual Studio places it in `build/demo/Debug/`.
 
+## Short commands
+
+In the dev container, run these commands from the repository root:
+
+```sh
+make build  # configure and build
+make run    # build and run
+make test   # build and run tests
+make clean  # remove build/dev
+```
+
+The first build after `make clean` downloads doctest again. On native Windows,
+Make is not installed by default; use the CMake and CTest commands above.
+
 ## Tests and TDD
 
 [doctest](https://github.com/doctest/doctest/tree/v2.4.12) provides assertions and
