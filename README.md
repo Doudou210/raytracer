@@ -140,3 +140,7 @@ and [doctest documentation](https://github.com/doctest/doctest/blob/v2.4.12/doc/
 - Build a scene from geometry, materials, and lighting.
 - Trace rays through the scene to determine visible surfaces and lighting.
 - Render the result to an image.
+
+## License
+
+See [LICENSE](LICENSE) for the MIT License.
