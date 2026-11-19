@@ -1,17 +1,20 @@
 #pragma once
 
 class Vector {
-public:
-    Vector(double x, double y, double z);
+    public:
+        Vector(double x, double y, double z);
 
-    double x() const;
-    double y() const;
-    double z() const;
+        double x() const;
+        double y() const;
+        double z() const;
 
-    Vector add(const Vector& other) const;
+        Vector operator+(const Vector& other) const;
+        Vector operator-(const Vector& other) const;
 
-private:
-    double _x;
-    double _y;
-    double _z;
+    private:
+        double _x;
+        double _y;
+        double _z;
 };
+
+Vector operator*(double factor, const Vector& vector);
