@@ -61,3 +61,14 @@ TEST_CASE("The ray equation gives the point on the ray") {
     CHECK(result.y() == 0);
     CHECK(result.z() == 0);
 }
+
+TEST_CASE("The dot product multiplies and sums matching coordinates") {
+    CHECK(Vector(3, 4, 0).dot(Vector(4, 3, 0)) == 24);
+    CHECK(Vector(3, 4, 0).dot(Vector(4, -3, 0)) == 0);
+    CHECK(Vector(3, 4, 12).dot(Vector(4, 3, 1)) == 36);
+}
+
+TEST_CASE("The vector length includes all three coordinates") {
+    CHECK(Vector(3, -4, 0).length() == 5);
+    CHECK(Vector(3, 4, 12).length() == 13);
+}
