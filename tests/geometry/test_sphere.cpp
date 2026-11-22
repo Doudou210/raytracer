@@ -40,6 +40,18 @@ TEST_CASE("A sphere outside the ray returns no hit") {
     CHECK_FALSE(sphere.hit(ray).has_value());
 }
 
+TEST_CASE("A ray starting inside a sphere hits its outward surface") {
+    const Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
+    const Sphere sphere(Vector(0, 0, 1), 5, Material(Colour(1, 0, 0)));
+
+    const auto hit = sphere.hit(ray);
+
+    REQUIRE(hit.has_value());
+    CHECK(std::abs(hit->t - 7.0) <= tolerance);
+    requireVectorsEqual(hit->point, Vector(0, 0, 6));
+    requireVectorsEqual(hit->normal, Vector(0, 0, 1));
+}
+
 TEST_CASE("A sphere behind the ray's origin returns no hit") {
     const Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
     const Sphere sphere(Vector(0, 0, -11), 5, Material(Colour(1, 0, 0)));

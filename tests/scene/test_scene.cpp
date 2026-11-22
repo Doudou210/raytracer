@@ -41,3 +41,9 @@ TEST_CASE("A scene returns no hit when the ray misses its only sphere") {
 
     CHECK_FALSE(scene.nearestHit(ray).has_value());
 }
+
+TEST_CASE("A scene stores a unit direction towards the light") {
+    const Scene scene(Vector(0, 3, -4));
+
+    requireVectorsEqual(scene.toLight(), Vector(0, 0.6, -0.8));
+}

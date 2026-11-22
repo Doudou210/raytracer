@@ -3,6 +3,7 @@ target_sources(raytracer_tests PRIVATE
     math/test_vector.cpp
     test_helpers.cpp
     colour/test_colour.cpp
+    geometry/test_cylinder.cpp
     geometry/test_plane.cpp
     geometry/test_ray.cpp
     geometry/test_sphere.cpp
