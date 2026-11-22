@@ -6,7 +6,9 @@ target_sources(raytracer_tests PRIVATE
     geometry/test_ray.cpp
     geometry/test_sphere.cpp
     image/test_image.cpp
+    output/test_png_saver.cpp
     render/test_camera.cpp
     render/test_trace.cpp
 )
 target_include_directories(raytracer_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(raytracer_tests PRIVATE lodepng)
