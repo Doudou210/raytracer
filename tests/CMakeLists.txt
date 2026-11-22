@@ -5,5 +5,6 @@ target_sources(raytracer_tests PRIVATE
     geometry/test_ray.cpp
     geometry/test_sphere.cpp
     render/test_camera.cpp
+    render/test_trace.cpp
 )
 target_include_directories(raytracer_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")

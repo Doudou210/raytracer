@@ -3,6 +3,7 @@
 #include "math/vector.h"
 #include "geometry/ray.h"
 #include "geometry/sphere.h"
+#include "render/trace.h"
 
 #include <iostream>
 
@@ -11,10 +12,7 @@ int main() {
     const Sphere sphere(Vector(3, 0, 9), 5, Colour(1, 0, 0));
     const Ray ray = camera.rayThroughCentre();
 
-    Colour pixel(0, 0, 0);
-    if (sphere.isHitBy(ray)) {
-        pixel = sphere.colour();
-    }
+    const Colour pixel = trace(ray, sphere);
 
     std::cout << '(' << pixel.r() << ", " << pixel.g() << ", " << pixel.b() << ")\n";
     return 0;
