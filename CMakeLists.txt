@@ -2,7 +2,6 @@ cmake_minimum_required(VERSION 3.21)
 project(raytracer VERSION 0.1.0 LANGUAGES CXX)
 
 add_library(raytracer_core
-    src/greeting.cpp
     src/math/vector.cpp
     src/colour/colour.cpp
     src/geometry/ray.cpp
@@ -27,7 +26,7 @@ if(BUILD_TESTING)
     )
     FetchContent_MakeAvailable(doctest)
 
-    add_executable(raytracer_tests tests/greeting_test.cpp)
+    add_executable(raytracer_tests)
     add_subdirectory(tests)
     target_link_libraries(raytracer_tests PRIVATE raytracer_core doctest::doctest)
     add_test(NAME unit_tests COMMAND raytracer_tests)

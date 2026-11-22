@@ -1,4 +1,5 @@
 target_sources(raytracer_tests PRIVATE
+    test_main.cpp
     math/test_vector.cpp
     test_helpers.cpp
     colour/test_colour.cpp

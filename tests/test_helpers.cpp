@@ -10,3 +10,9 @@ void requireVectorsEqual(const Vector& actual, const Vector& expected) {
     REQUIRE(std::abs(actual.y() - expected.y()) <= tolerance);
     REQUIRE(std::abs(actual.z() - expected.z()) <= tolerance);
 }
+
+void requireColoursEqual(const Colour& actual, const Colour& expected) {
+    REQUIRE(actual.r() == expected.r());
+    REQUIRE(actual.g() == expected.g());
+    REQUIRE(actual.b() == expected.b());
+}
