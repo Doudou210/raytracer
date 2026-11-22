@@ -11,6 +11,7 @@ target_sources(raytracer_tests PRIVATE
     output/test_png_saver.cpp
     render/test_camera.cpp
     render/test_trace.cpp
+    scene/test_scene.cpp
 )
 target_include_directories(raytracer_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(raytracer_tests PRIVATE lodepng)
