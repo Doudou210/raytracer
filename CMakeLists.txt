@@ -14,6 +14,7 @@ target_include_directories(lodepng PUBLIC "${lodepng_SOURCE_DIR}")
 add_library(raytracer_core
     src/math/vector.cpp
     src/colour/colour.cpp
+    src/geometry/plane.cpp
     src/geometry/ray.cpp
     src/geometry/sphere.cpp
     src/image/image.cpp

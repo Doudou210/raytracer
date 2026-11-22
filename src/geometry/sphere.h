@@ -9,13 +9,13 @@
 #include "material/material.h"
 
 class Sphere : public Shape {
-public:
-    Sphere(const Vector& centre, double radius, const Material& material);
+    public:
+        Sphere(const Vector& centre, double radius, const Material& material);
 
-    std::optional<Hit> hit(const Ray& ray) const override;
+        std::optional<Hit> hit(const Ray& ray) const override;
 
-private:
-    Vector _centre;
-    double _radius;
-    Material _material;
+    private:
+        Vector _centre;
+        double _radius;
+        Material _material;
 };
