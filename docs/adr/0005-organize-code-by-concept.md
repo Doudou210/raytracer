@@ -10,7 +10,7 @@ Use one folder per concept under `src/` and mirror that structure under `tests/`
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 
