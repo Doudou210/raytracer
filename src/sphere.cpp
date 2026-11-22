@@ -1,0 +1,20 @@
+#include "sphere.h"
+
+Sphere::Sphere(const Vector& centre, double radius, const Colour& colour)
+    : _centre(centre), _radius(radius), _colour(colour) {}
+
+Colour Sphere::colour() const { return _colour; }
+
+bool Sphere::isHitBy(const Ray& ray) const {
+    const Vector O = ray.origin();
+    const Vector D = ray.direction();
+    const Vector C = _centre;
+    const Vector L = O - C;
+
+    const double a = D.dot(D);
+    const double b = 2.0 * D.dot(L);
+    const double c = L.dot(L) - _radius * _radius;
+    const double discriminant = b * b - 4.0 * a * c;
+
+    return discriminant >= 0.0;
+}
