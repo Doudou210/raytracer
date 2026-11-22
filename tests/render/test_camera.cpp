@@ -1,6 +1,10 @@
+#include <memory>
+
 #include <doctest/doctest.h>
 
+#include "geometry/sphere.h"
 #include "render/camera.h"
+#include "scene/scene.h"
 #include "test_helpers.h"
 
 TEST_CASE("A camera looking straight ahead sends a ray along positive z") {
@@ -48,8 +52,9 @@ TEST_CASE("Rendering a red sphere on a 5 by 3 image makes a shaded red plus") {
     const Colour red(1, 0, 0);
     const Colour shadedRed(0.8, 0, 0);
     const Colour black(0, 0, 0);
-    const Sphere sphere(Vector(0, 0, 6), 5, Material(red));
-    const Image image = camera.render(sphere, Vector(0, 0, -1), 5, 3);
+    Scene scene(Vector(0, 0, -1));
+    scene.add(std::make_unique<Sphere>(Vector(0, 0, 6), 5, Material(red)));
+    const Image image = camera.render(scene, 5, 3);
 
     REQUIRE(image.width() == 5);
     REQUIRE(image.height() == 3);
