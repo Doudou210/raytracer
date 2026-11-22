@@ -9,7 +9,7 @@
 
 TEST_CASE("Tracing a ray that hits a red sphere returns red") {
     const Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
-    const Sphere sphere(Vector(0, 0, 9), 5, Colour(1, 0, 0));
+    const Sphere sphere(Vector(0, 0, 9), 5, Material(Colour(1, 0, 0)));
 
     const Colour pixel = trace(ray, sphere);
 
@@ -18,7 +18,7 @@ TEST_CASE("Tracing a ray that hits a red sphere returns red") {
 
 TEST_CASE("Tracing a ray that misses a sphere returns black") {
     const Ray ray(Vector(0, 0, -1), Vector(0, 0, 1));
-    const Sphere sphere(Vector(6, 0, 9), 5, Colour(1, 0, 0));
+    const Sphere sphere(Vector(6, 0, 9), 5, Material(Colour(1, 0, 0)));
 
     const Colour pixel = trace(ray, sphere);
 

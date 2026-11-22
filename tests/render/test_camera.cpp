@@ -47,7 +47,7 @@ TEST_CASE("Rendering a red sphere on a 5 by 3 image makes a red plus") {
     const Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 5);
     const Colour red(1, 0, 0);
     const Colour black(0, 0, 0);
-    const Sphere sphere(Vector(0, 0, 6), 5, red);
+    const Sphere sphere(Vector(0, 0, 6), 5, Material(red));
     const Image image = camera.render(sphere, 5, 3);
 
     REQUIRE(image.width() == 5);
