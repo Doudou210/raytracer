@@ -5,6 +5,7 @@ target_sources(raytracer_tests PRIVATE
     colour/test_colour.cpp
     geometry/test_ray.cpp
     geometry/test_sphere.cpp
+    image/test_image.cpp
     render/test_camera.cpp
     render/test_trace.cpp
 )
