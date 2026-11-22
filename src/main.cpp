@@ -8,7 +8,7 @@
 #include <iostream>
 
 int main() {
-    const Camera camera(Vector(0, 0, -1), Vector(0, 0, 0));
+    const Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 2);
     const Sphere sphere(Vector(3, 0, 9), 5, Colour(1, 0, 0));
     const Ray ray = camera.rayThroughCentre();
 
