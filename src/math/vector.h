@@ -13,6 +13,7 @@ class Vector {
 
         double dot(const Vector& other) const;
         double length() const;
+        Vector normalised() const;
 
     private:
         double _x;
@@ -20,4 +21,4 @@ class Vector {
         double _z;
 };
 
-Vector operator*(double factor, const Vector& vector);
+Vector operator*(double t, const Vector& vector);

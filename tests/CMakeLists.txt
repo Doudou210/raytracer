@@ -1,1 +1,1 @@
-target_sources(raytracer_tests PRIVATE test_vector.cpp)
+target_sources(raytracer_tests PRIVATE math/test_vector.cpp)

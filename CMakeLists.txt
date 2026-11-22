@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.21)
 project(raytracer VERSION 0.1.0 LANGUAGES CXX)
 
-add_library(raytracer_core src/greeting.cpp src/vector.cpp)
-target_include_directories(raytracer_core PUBLIC include)
+add_library(raytracer_core src/greeting.cpp src/math/vector.cpp)
+target_include_directories(raytracer_core PUBLIC include src)
 target_compile_features(raytracer_core PUBLIC cxx_std_17)
 set_target_properties(raytracer_core PROPERTIES CXX_EXTENSIONS OFF)
 

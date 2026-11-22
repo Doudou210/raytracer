@@ -1,15 +1,23 @@
 #include <doctest/doctest.h>
 
-#include "../src/vector.h"
+#include <cmath>
+
+#include "math/vector.h"
+
+static constexpr double tolerance = 1e-9;
+
+static void requireVectorsEqual(const Vector& actual, const Vector& expected) {
+    REQUIRE(std::abs(actual.x() - expected.x()) <= tolerance);
+    REQUIRE(std::abs(actual.y() - expected.y()) <= tolerance);
+    REQUIRE(std::abs(actual.z() - expected.z()) <= tolerance);
+}
 
 TEST_CASE("Adding vectors with nonzero z coordinates") {
     const Vector first(3, 4, 1);
     const Vector second(4, -3, 2);
     const Vector result = first + second;
 
-    CHECK(result.x() == 7);
-    CHECK(result.y() == 1);
-    CHECK(result.z() == 3);
+    requireVectorsEqual(result, Vector(7, 1, 3));
 }
 
 TEST_CASE("Vectors can be added with operator+") {
@@ -17,9 +25,7 @@ TEST_CASE("Vectors can be added with operator+") {
     const Vector b(4, -3, 0);
     const Vector result = a + b;
 
-    CHECK(result.x() == 7);
-    CHECK(result.y() == 1);
-    CHECK(result.z() == 0);
+    requireVectorsEqual(result, Vector(7, 1, 0));
 }
 
 TEST_CASE("Subtracting two vectors subtracts their coordinates") {
@@ -27,9 +33,7 @@ TEST_CASE("Subtracting two vectors subtracts their coordinates") {
     const Vector second(1, 1, 0);
     const Vector result = first - second;
 
-    CHECK(result.x() == 3);
-    CHECK(result.y() == 4);
-    CHECK(result.z() == 0);
+    requireVectorsEqual(result, Vector(3, 4, 0));
 }
 
 TEST_CASE("Subtracting vectors with nonzero z coordinates") {
@@ -37,18 +41,14 @@ TEST_CASE("Subtracting vectors with nonzero z coordinates") {
     const Vector second(1, 1, 2);
     const Vector result = first - second;
 
-    CHECK(result.x() == 3);
-    CHECK(result.y() == 4);
-    CHECK(result.z() == 4);
+    requireVectorsEqual(result, Vector(3, 4, 4));
 }
 
 TEST_CASE("A number on the left scales all vector coordinates") {
     const Vector direction(3, -4, 1);
     const Vector result = 2.0 * direction;
 
-    CHECK(result.x() == 6);
-    CHECK(result.y() == -8);
-    CHECK(result.z() == 2);
+    requireVectorsEqual(result, Vector(6, -8, 2));
 }
 
 TEST_CASE("The ray equation gives the point on the ray") {
@@ -57,9 +57,7 @@ TEST_CASE("The ray equation gives the point on the ray") {
     const double t = 2;
     const Vector result = O + t * D;
 
-    CHECK(result.x() == 6);
-    CHECK(result.y() == 0);
-    CHECK(result.z() == 0);
+    requireVectorsEqual(result, Vector(6, 0, 0));
 }
 
 TEST_CASE("The dot product multiplies and sums matching coordinates") {
@@ -71,4 +69,16 @@ TEST_CASE("The dot product multiplies and sums matching coordinates") {
 TEST_CASE("The vector length includes all three coordinates") {
     CHECK(Vector(3, -4, 0).length() == 5);
     CHECK(Vector(3, 4, 12).length() == 13);
+}
+
+TEST_CASE("Normalising a vector preserves its direction") {
+    const Vector result = Vector(3, -4, 0).normalised();
+
+    requireVectorsEqual(result, Vector(0.6, -0.8, 0));
+}
+
+TEST_CASE("A normalised vector has length one") {
+    const Vector result = Vector(3, 4, 12).normalised();
+
+    CHECK(std::abs(result.length() - 1.0) <= tolerance);
 }
