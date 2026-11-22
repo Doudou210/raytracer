@@ -3,14 +3,7 @@
 #include <cmath>
 
 #include "math/vector.h"
-
-static constexpr double tolerance = 1e-9;
-
-static void requireVectorsEqual(const Vector& actual, const Vector& expected) {
-    REQUIRE(std::abs(actual.x() - expected.x()) <= tolerance);
-    REQUIRE(std::abs(actual.y() - expected.y()) <= tolerance);
-    REQUIRE(std::abs(actual.z() - expected.z()) <= tolerance);
-}
+#include "test_helpers.h"
 
 TEST_CASE("Adding vectors with nonzero z coordinates") {
     const Vector first(3, 4, 1);
