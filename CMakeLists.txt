@@ -4,10 +4,10 @@ project(raytracer VERSION 0.1.0 LANGUAGES CXX)
 add_library(raytracer_core
     src/greeting.cpp
     src/math/vector.cpp
-    src/colour.cpp
-    src/ray.cpp
-    src/sphere.cpp
-    src/camera.cpp
+    src/colour/colour.cpp
+    src/geometry/ray.cpp
+    src/geometry/sphere.cpp
+    src/render/camera.cpp
 )
 target_include_directories(raytracer_core PUBLIC include src)
 target_compile_features(raytracer_core PUBLIC cxx_std_17)
@@ -30,6 +30,6 @@ if(BUILD_TESTING)
     add_subdirectory(tests)
     target_link_libraries(raytracer_tests PRIVATE raytracer_core doctest::doctest)
     add_test(NAME unit_tests COMMAND raytracer_tests)
-    add_test(NAME hello_world COMMAND raytracer)
-    set_tests_properties(hello_world PROPERTIES PASS_REGULAR_EXPRESSION "Hello, World!")
+    add_test(NAME pinhole_pixel COMMAND raytracer)
+    set_tests_properties(pinhole_pixel PROPERTIES PASS_REGULAR_EXPRESSION "[(]1, 0, 0[)]")
 endif()
