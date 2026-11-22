@@ -43,20 +43,21 @@ TEST_CASE("The bottom left pixel sends a ray left and down") {
     requireVectorsEqual(ray.direction(), Vector(-2, -1, 1));
 }
 
-TEST_CASE("Rendering a red sphere on a 5 by 3 image makes a red plus") {
+TEST_CASE("Rendering a red sphere on a 5 by 3 image makes a shaded red plus") {
     const Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 5);
     const Colour red(1, 0, 0);
+    const Colour shadedRed(0.8, 0, 0);
     const Colour black(0, 0, 0);
     const Sphere sphere(Vector(0, 0, 6), 5, Material(red));
-    const Image image = camera.render(sphere, 5, 3);
+    const Image image = camera.render(sphere, Vector(0, 0, -1), 5, 3);
 
     REQUIRE(image.width() == 5);
     REQUIRE(image.height() == 3);
 
     const Colour expected[3][5] = {
-        {black, black, red, black, black},
-        {black, red,   red, red,   black},
-        {black, black, red, black, black},
+        {black, black,     shadedRed, black,     black},
+        {black, shadedRed, red,       shadedRed, black},
+        {black, black,     shadedRed, black,     black},
     };
     for (int row = 0; row < 3; ++row) {
         for (int column = 0; column < 5; ++column) {
