@@ -10,6 +10,7 @@ target_sources(raytracer_tests PRIVATE
     geometry/test_triangle.cpp
     image/test_image.cpp
     material/test_material.cpp
+    output/test_jpeg_saver.cpp
     output/test_png_saver.cpp
     render/test_camera.cpp
     render/test_trace.cpp

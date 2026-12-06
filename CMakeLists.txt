@@ -30,6 +30,7 @@ add_library(raytracer_core
     src/geometry/triangle.cpp
     src/image/image.cpp
     src/material/material.cpp
+    src/output/jpeg_saver.cpp
     src/output/png_saver.cpp
     src/render/camera.cpp
     src/render/trace.cpp
