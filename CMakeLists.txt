@@ -11,6 +11,15 @@ FetchContent_MakeAvailable(lodepng)
 add_library(lodepng STATIC "${lodepng_SOURCE_DIR}/lodepng.cpp")
 target_include_directories(lodepng PUBLIC "${lodepng_SOURCE_DIR}")
 
+FetchContent_Declare(stb
+    GIT_REPOSITORY https://github.com/nothings/stb.git
+    GIT_TAG f0569113c93ad095470c54bf34a17b36646bbbb5
+)
+FetchContent_MakeAvailable(stb)
+
+add_library(stb_headers INTERFACE)
+target_include_directories(stb_headers SYSTEM INTERFACE "${stb_SOURCE_DIR}")
+
 add_library(raytracer_core
     src/math/vector.cpp
     src/colour/colour.cpp
@@ -18,8 +27,10 @@ add_library(raytracer_core
     src/geometry/plane.cpp
     src/geometry/ray.cpp
     src/geometry/sphere.cpp
+    src/geometry/triangle.cpp
     src/image/image.cpp
     src/material/material.cpp
+    src/output/jpeg_saver.cpp
     src/output/png_saver.cpp
     src/render/camera.cpp
     src/render/trace.cpp
@@ -27,7 +38,7 @@ add_library(raytracer_core
 )
 target_include_directories(raytracer_core PUBLIC include src)
 target_compile_features(raytracer_core PUBLIC cxx_std_17)
-target_link_libraries(raytracer_core PRIVATE lodepng)
+target_link_libraries(raytracer_core PRIVATE lodepng stb_headers)
 set_target_properties(raytracer_core PROPERTIES CXX_EXTENSIONS OFF)
 
 add_executable(raytracer src/main.cpp)
@@ -47,5 +58,5 @@ if(BUILD_TESTING)
     target_link_libraries(raytracer_tests PRIVATE raytracer_core doctest::doctest)
     add_test(NAME unit_tests COMMAND raytracer_tests)
     add_test(NAME render_image COMMAND raytracer)
-    set_tests_properties(render_image PROPERTIES PASS_REGULAR_EXPRESSION "image[.]png")
+    set_tests_properties(render_image PROPERTIES PASS_REGULAR_EXPRESSION "image[.]jpg")
 endif()
