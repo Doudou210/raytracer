@@ -18,6 +18,7 @@ add_library(raytracer_core
     src/geometry/plane.cpp
     src/geometry/ray.cpp
     src/geometry/sphere.cpp
+    src/geometry/triangle.cpp
     src/image/image.cpp
     src/material/material.cpp
     src/output/png_saver.cpp

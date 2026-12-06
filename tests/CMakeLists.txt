@@ -7,6 +7,7 @@ target_sources(raytracer_tests PRIVATE
     geometry/test_plane.cpp
     geometry/test_ray.cpp
     geometry/test_sphere.cpp
+    geometry/test_triangle.cpp
     image/test_image.cpp
     material/test_material.cpp
     output/test_png_saver.cpp
