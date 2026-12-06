@@ -64,6 +64,19 @@ TEST_CASE("The vector length includes all three coordinates") {
     CHECK(Vector(3, 4, 12).length() == 13);
 }
 
+TEST_CASE("The cross product of perpendicular axes gives the third axis") {
+    requireVectorsEqual(Vector(1, 0, 0).cross(Vector(0, 1, 0)), Vector(0, 0, 1));
+    requireVectorsEqual(Vector(0, 1, 0).cross(Vector(1, 0, 0)), Vector(0, 0, -1));
+}
+
+TEST_CASE("The cross product uses all three coordinates") {
+    requireVectorsEqual(Vector(1, 2, 3).cross(Vector(4, 5, 6)), Vector(-3, 6, -3));
+}
+
+TEST_CASE("The cross product of parallel vectors is zero") {
+    requireVectorsEqual(Vector(1, 2, 3).cross(Vector(2, 4, 6)), Vector(0, 0, 0));
+}
+
 TEST_CASE("Normalising a vector preserves its direction") {
     const Vector result = Vector(3, -4, 0).normalised();
 
